@@ -8,10 +8,12 @@ from torch.utils.data import DataLoader
 
 
 # Paths
+# download the FER2013 dataset from https://www.kaggle.com/datasets/msambare/fer2013
 train_dir = 'data/archive/train'
 test_dir = 'data/archive/test'
 
-# Image transformations
+# Image transformations. Rexize to 48x48, convert to grayscale, normalize with mean and std of 0.5. 
+# Basically to to turn the tensor of the image from 0-255 to -1 to 1.
 transform = transforms.Compose([
     transforms.Grayscale(num_output_channels=1),
     transforms.Resize((48, 48)),
@@ -20,6 +22,7 @@ transform = transforms.Compose([
 ])
 
 # Load datasets
+# here is we assign numeric labels based on the folder names using ImageFolder
 train_dataset = datasets.ImageFolder(root=train_dir, transform=transform)
 test_dataset = datasets.ImageFolder(root=test_dir, transform=transform)
 
@@ -59,7 +62,11 @@ for epoch in range(num_epochs):
         loss.backward()
         optimizer.step()
 
+
+        
         running_loss += loss.item()
+
+        # Calculate accuracy
         _, predicted = outputs.max(1)
         total += labels.size(0)
         correct += (predicted == labels).sum().item()

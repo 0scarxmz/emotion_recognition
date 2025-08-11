@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+# whatch this video for better understnading of how CNN works: https://youtu.be/pj9-rr1wDhM?si=TRFVtILLz4INsvOR
 class EmotionCNN(nn.Module):
     def __init__(self, num_classes=7):
         super().__init__()
